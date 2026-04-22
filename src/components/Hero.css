@@ -1,0 +1,206 @@
+/* ================= Hero Section ================= */
+.hero-section {
+ display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(120deg, #f5e6e0, #f0d9c1);
+  padding: 150px 20px 50px 20px; /* increased top padding for sticky navbar */
+  gap: 50px;
+}
+
+/* ========== Profile Card ========== */
+.profile-card {
+  background: #fff;
+  border-radius: 25px;
+  padding: 30px;
+  text-align: center;
+  width: 300px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.profile-card:hover {
+  transform: translateY(-10px);
+}
+
+.profile-card img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  border: 5px solid #2432cf;
+  background: transparent;
+}
+
+/* Name and title */
+.profile-card h2 {
+  font-size: 28px;
+  margin-bottom: 5px;
+  color: #2432cf;
+}
+
+.title_text {
+  font-size: 16px;
+  font-weight: 500;
+  color: #555;
+}
+
+/* ========== Social Icons ========== */
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.social-icons a {
+  outline: none;
+  text-decoration: none;
+}
+
+.social-icons img {
+  width: 30px !important;
+  height: 30px !important;
+  cursor: pointer;
+  transition: transform 0.3s;
+  background: transparent !important;
+  border: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.social-icons img:hover {
+  transform: scale(1.2);
+}
+
+/* ========== Introduction Text ========== */
+.intro-text {
+  max-width: 500px;
+}
+
+.intro-text h1 {
+  font-size: 48px;
+  color: #2432cf;
+  margin-bottom: 20px;
+}
+
+.intro-text p {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+/* ========== Buttons ========== */
+.btn-group {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: #2432cf;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #1a26a6;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: #2432cf;
+  border: 2px solid #2432cf;
+}
+
+.btn-secondary:hover {
+  background: #2432cf;
+  color: #fff;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 1024px) {
+  .hero-section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .intro-text h1 {
+    font-size: 40px;
+  }
+
+  .social-icons img {
+    width: 25px !important;
+    height: 25px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-card {
+    width: 250px;
+    padding: 25px;
+  }
+
+  .profile-card img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .intro-text h1 {
+    font-size: 32px;
+  }
+
+  .intro-text p {
+    font-size: 16px;
+  }
+
+  .btn-group {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .social-icons img {
+    width: 20px !important;
+    height: 20px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-card {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .profile-card img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .intro-text h1 {
+    font-size: 28px;
+  }
+
+  .intro-text p {
+    font-size: 14px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .social-icons img {
+    width: 16px !important;
+    height: 16px !important;
+  }
+}
