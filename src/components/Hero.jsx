@@ -1,11 +1,11 @@
 import React from "react";
-import { useNavigate } from "react-router-dom"; // ✅ import useNavigate
+import { useNavigate } from "react-router-dom";
 import "./Hero.css";
-import profilePic from "../assets/profile.jpg";
+import profilePic from "../assets/profile.png";
 import { socialImage } from "../assets/assest";
 
 const Hero = () => {
-  const navigate = useNavigate(); // ✅ initialize navigate
+  const navigate = useNavigate();
 
   return (
     <section id="about" className="hero-section">
@@ -14,11 +14,15 @@ const Hero = () => {
         <img src={profilePic} alt="profile" />
         <h2>Minu M Das</h2>
         <p className="title_text">Full Stack Developer</p>
-
         <div className="social-icons">
-          {socialImage.map((img, idx) => (
-            <a key={idx} href="#">
-              <img src={img} alt={`social-${idx}`} />
+          {socialImage.map((social, idx) => (
+            <a
+              key={idx}
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src={social.icon} alt={`social-${idx}`} />
             </a>
           ))}
         </div>
@@ -34,7 +38,7 @@ const Hero = () => {
           <button className="btn btn-primary" onClick={() => navigate("/resume")}>
             Resume
           </button>
-          <button className="btn btn-secondary" onClick={() => navigate("/projects")}>
+          <button className="btn-projects" onClick={() => navigate("/Projects")}>
             Projects
           </button>
         </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import './resume.css';
-import { experienceData, educationData, skillSets } from "../assets/assest";
+import { experienceData, educationData, professionalSkills } from "../assets/assest";
 import cvFile from "../assets/resume.pdf";
 import { motion } from 'framer-motion';
 
@@ -33,8 +33,12 @@ const Resume = () => {
             <div key={index} className="experience-card">
               <div className="experience-left">
                 <h3 className="timeline">{experience.timeline}</h3>
-                <h4 className="position">Job Position: <span>{experience.position}</span></h4>
-                <p className="company">Company Name: <span>{experience.company}</span></p>
+                <h4 className="position">
+                  Job Position: <span>{experience.position}</span>
+                </h4>
+                <p className="company">
+                  Company Name: <span>{experience.company}</span>
+                </p>
               </div>
               <div className="experience-right">
                 <p>{experience.description}</p>
@@ -50,8 +54,12 @@ const Resume = () => {
             <div key={index} className="education-card">
               <div className="education-left">
                 <h3 className="timeline">{education.timeline}</h3>
-                <h4 className="degree">Degree: <span>{education.degree}</span></h4>
-                <p className="institution">Institution: <span>{education.institution}</span></p>
+                <h4 className="degree">
+                  Degree: <span>{education.degree}</span>
+                </h4>
+                <p className="institution">
+                  Institution: <span>{education.institution}</span>
+                </p>
               </div>
               <div className="education-right">
                 <p>{education.description}</p>
@@ -62,15 +70,17 @@ const Resume = () => {
 
         {/* Skills */}
         <h2 className="section-heading">Professional Skills</h2>
-        <div className="skills-container">
-          <div className="skills-grid">
-            {skillSets.map((skill, index) => (
-              <div key={index} className="skill-card">
-                <img src={skill.icon} alt={skill.name} className="skill-icon" />
-                <span>{skill.name}</span>
+        <div className="skills-container categorized-skills">
+          {professionalSkills.map((group, index) => (
+            <div key={index} className="skills-group">
+              <h3 className="skills-category-title">{group.category}</h3>
+              <div className="skills-pill-grid">
+                {group.skills.map((skill, idx) => (
+                  <span key={idx} className="skill-pill">{skill}</span>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </div>
     </motion.div>

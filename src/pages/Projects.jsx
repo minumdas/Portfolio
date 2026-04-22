@@ -12,15 +12,17 @@ const Projects = () => {
       transition={{ duration: 0.6 }}
       className="projects-page"
     >
-      {/* Circle + Title */}
-      <div className="circle-title-wrapper">
+      {/* Circle + Main Projects Title */}
+      <div className="projects-header">
         <div className="circle"></div>
-        <h1 className="projects-title">PROJECTS</h1>
+        <h1 className="projects-title">Projects</h1>
       </div>
-        <div className="section-header1">
-              <h2>Projects</h2>
-              
-            </div>
+
+      {/* Sub-heading (Blue text) aligned with cards */}
+      <div className="section-header1">
+        <h2>Projects</h2>
+      </div>
+
       {/* Projects Container */}
       <div className="projects-container">
         {ProjectData.map((project, index) => (

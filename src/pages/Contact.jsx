@@ -67,22 +67,18 @@ const Contact = () => {
             </div>
           </div>
 
-          <div className="contact-socials">
-            {socialImage.map((icon, index) => (
-              <a
-                key={index}
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  src={icon}
-                  alt={`Social ${index}`}
-                  className="social-icon"
-                />
-              </a>
-            ))}
-          </div>
+          <div className="social-icons">
+                    {socialImage.map((social, idx) => (
+                      <a
+                        key={idx}
+                        href={social.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <img src={social.icon} alt={`social-${idx}`} />
+                      </a>
+                    ))}
+                  </div>
         </div>
 
         {/* Contact Form */}

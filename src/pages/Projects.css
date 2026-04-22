@@ -1,4 +1,4 @@
-/* Page Wrapper */
+/* ================= Page Wrapper ================= */
 .projects-page {
   width: 100%;
   min-height: 100vh;
@@ -9,56 +9,50 @@
   align-items: center;
   box-sizing: border-box;
 }
-.section-header1 {
-    width: 100%;
-    margin-left: 30%;
-    margin-bottom: 1.5rem;  /* spacing below header */
-}
 
-.section-header1 h2 {
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    color: #3b82f6;
-    font-weight: 600;
-       margin: 2rem 0 1rem 0;
-}
-
-/* Circle + Title Wrapper (Responsive) */
-.circle-title-wrapper {
+/* ================= Main Projects Header (Circle + Title) ================= */
+.projects-header {
+  width: 100%;
+  max-width: 1000px;
   display: flex;
-  flex-direction: column;     /* stacked on mobile */
   align-items: center;
   justify-content: center;
   gap: 1rem;
   margin-bottom: 2rem;
 }
 
-@media (min-width: 768px) {
-  .circle-title-wrapper {
-    flex-direction: row;       /* side by side on desktop */
-    gap: 1.5rem;
-  }
+.projects-header .circle {
+  width: clamp(30px, 3vw, 40px);
+  height: clamp(30px, 3vw, 40px);
+  background-color: #2b2a5b;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  flex-shrink: 0;
 }
 
-/* Circle */
-.circle {
-   width: clamp(30px, 10vw, 40px);
-    height: clamp(30px, 10vw, 40px);
-    background-color: #2b2a5b;
-    border-radius: 50%;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    flex-shrink: 0;             /* prevent shrinking in row layout */
-    transition: all 0.3s ease;
-}
-
-/* Projects Title */
 .projects-title {
-  font-size: clamp(1.5rem, 5vw, 2rem);
-  margin: 0;
-  color: #0a0a0a;
+  font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 600;
+  color: #0a0a0a;
 }
 
-/* Projects Container */
+/* ================= Sub-heading (Blue Text) ================= */
+.section-header1 {
+  width: 100%;
+  max-width: 1000px; /* aligns with cards */
+  display: flex;
+  justify-content: flex-start; /* align left */
+  margin-bottom: 1.5rem;
+}
+
+.section-header1 h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: #3b82f6;
+  font-weight: 600;
+  margin: 0; /* remove extra spacing */
+}
+
+/* ================= Projects Container ================= */
 .projects-container {
   width: 100%;
   max-width: 1000px;
@@ -68,7 +62,7 @@
   text-align: left;
 }
 
-/* Individual Project Card */
+/* ================= Individual Project Card ================= */
 .project-card {
   display: grid;
   grid-template-columns: 1fr; /* mobile default */
@@ -86,7 +80,7 @@
   }
 }
 
-/* Left Column */
+/* ================= Left Column ================= */
 .project-left {
   min-width: 50%;
 }
@@ -112,9 +106,44 @@
   font-weight: 500;
 }
 
-/* Right Column */
+/* ================= Right Column ================= */
 .project-right p {
   font-size: 0.95rem;
   line-height: 1.5;
   color: #333;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 1024px) {
+  .projects-header {
+    flex-direction: row;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-header {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.8rem;
+
+    margin-bottom: 1.5rem;
+  }
+  .project-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .projects-header {
+    flex-direction: row;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .projects-title {
+    font-size: 1.5rem;
+  }
+  .section-header1 h2 {
+    font-size: 1.4rem;
+  }
 }

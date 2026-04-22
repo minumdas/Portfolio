@@ -1,60 +1,117 @@
-/* Navbar container */
+/* ================= Navbar Container ================= */
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: white;
-  padding: 10px 20px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-
-  position: sticky;  /* sticky */
-  top: 0;            /* stick to top */
+  background-color: #ffffff;
+  padding: 16px 40px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
   width: 100%;
   z-index: 10000;
+  transition: all 0.3s ease;
 }
 
-/* Logo */
+/* Shrink navbar on scroll */
+.navbar.shrink {
+  padding: 10px 40px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* ================= Logo ================= */
 .navbar .logo {
   font-size: 24px;
-  font-weight: bold;
-  color: #333;
+  font-weight: 700;
+  background: linear-gradient(90deg, #2432cf, #3b82f6, #1d4ed8);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientMove 3s ease infinite, slideIn 1s ease forwards;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
 }
 
-/* Default nav links (desktop view) */
+.navbar .logo span {
+  font-weight: 400;
+  color: #000; /* black for Developer */
+  margin-left: 5px;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.navbar .logo:hover {
+  transform: scale(1.1);
+}
+
+.navbar .logo:hover span {
+  color: #2432cf; /* subtle blue */
+  transform: translateY(-2px);
+}
+
+/* Gradient animation */
+@keyframes gradientMove {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* Slide in from top */
+@keyframes slideIn {
+  0% {opacity: 0; transform: translateY(-20px);}
+  100% {opacity: 1; transform: translateY(0);}
+}
+
+/* ================= Nav Links ================= */
 .navbar .nav-links {
   list-style: none;
   display: flex;
-  gap: 20px;
+  gap: 30px;
   margin: 0;
   padding: 0;
+  padding-right: 20px;
 }
 
-/* Link styles */
+/* Links style */
 .navbar .nav-links li a {
   text-decoration: none;
-  color: #555;
+  color: #333;
   font-weight: 500;
-  transition: color 0.3s, transform 0.2s;
-  cursor: pointer;
+  position: relative;
+  padding: 6px 0;
+  transition: 0.3s ease;
 }
 
-.navbar .nav-links li a:hover {
-  color: #1d4ed8;
-  transform: scale(1.05);
+.navbar .nav-links li a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  left: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, #2432cf, #3b82f6);
+  border-radius: 2px;
+  transition: 0.3s ease;
+}
+
+.navbar .nav-links li a:hover::after {
+  width: 100%;
 }
 
 .nav-links li .active {
-  color: #1d4ed8;
-  font-weight: bold;
+  color: #2432cf;
+  font-weight: 600;
 }
 
-/* Hamburger / X icons */
+/* ================= Hamburger / Menu Icon ================= */
 .menu-icon {
   display: none;
+  font-size: 28px;
   cursor: pointer;
+  color: #2432cf;
 }
 
-/* ===== Mobile Styles ===== */
+/* ================= Mobile Styles ================= */
 @media (max-width: 768px) {
   .menu-icon {
     display: block;
@@ -65,14 +122,18 @@
     flex-direction: column;
     gap: 20px;
     position: absolute;
-    top: 60px;
+    top: 70px;
     left: 0;
-    width: 100%;
-    background: white;
-    padding: 20px 0;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 300px;
+    background: #ffffff;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    border-radius: 10px;
     align-items: center;
     text-align: center;
+    right: 20px;
+    transition: all 0.3s ease;
   }
 
   .navbar .nav-links.open {
@@ -80,7 +141,7 @@
   }
 }
 
-/* Smooth scrolling */
+/* Smooth scrolling for page anchors */
 html {
   scroll-behavior: smooth;
 }
